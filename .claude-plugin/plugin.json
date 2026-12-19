@@ -1,0 +1,17 @@
+{
+  "name": "omoikane",
+  "version": "0.1.0",
+  "description": "AI が書く文章（Issue・PR・レビュー・資料・議事録・チャット返答）の認知負荷を下げるルールと output style",
+  "author": {
+    "name": "chun-mura"
+  },
+  "homepage": "https://github.com/chun-mura/omoikane",
+  "repository": "https://github.com/chun-mura/omoikane",
+  "license": "MIT",
+  "keywords": [
+    "readability",
+    "cognitive-load",
+    "writing",
+    "review"
+  ]
+}

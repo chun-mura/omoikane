@@ -1,0 +1,36 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check tracked files for local home paths
+        run: bash scripts/check-local-paths.sh
+
+      - name: Shellcheck scripts
+        run: shellcheck scripts/*.sh tests/*.sh
+
+      - name: Contract tests
+        run: bash tests/contract-test.sh
+
+      - name: Version-bump script tests
+        run: bash tests/version-bump-test.sh
+
+      - name: Require a version bump when skills or output styles change
+        if: github.event_name == 'pull_request'
+        run: bash scripts/check-version-bump.sh "origin/${{ github.base_ref }}"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate plugin and marketplace manifests
+        run: claude plugin validate . --strict

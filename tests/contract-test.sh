@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Pin short core phrases in the prompt files so a rewording cannot silently drop a rule.
+# Pin a phrase, not a sentence: rewording around it must not fail the test.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+fails=0
+assert_has() {
+  if ! grep -qF -- "$2" "$1" 2>/dev/null; then
+    echo "FAIL: ${1/#${body:-\/nonexistent}/skills/readable-writing/SKILL.md (body)} lacks: $2"
+    fails=$((fails + 1))
+  fi
+}
+assert_absent() {
+  if [ ! -f "$1" ]; then
+    echo "FAIL: $1 is missing"
+    fails=$((fails + 1))
+  elif grep -qF -- "$2" "$1"; then
+    echo "FAIL: $1 must not contain: $2"
+    fails=$((fails + 1))
+  fi
+}
+
+# --- skill: readable-writing ---
+skill=skills/readable-writing/SKILL.md
+# Rule pins check the body only: the description repeats several phrases,
+# so a pin on the whole file would still pass after a rule's body is deleted.
+body=$(mktemp "${TMPDIR:-/tmp}/skill-body.XXXXXX")
+trap 'rm -f "$body"' EXIT
+awk 'n >= 2; /^---$/ { n++ }' "$skill" > "$body"
+assert_has "$skill" "name: readable-writing"
+assert_absent "$skill" "disable-model-invocation"
+# shared rules A-D
+assert_has "$body" "最初に用件がわかる"
+assert_has "$body" "余計なものを削る"
+assert_has "$body" "構造を目で見せる"
+assert_has "$body" "頭に抱えさせない"
+assert_has "$body" "3〜5"
+assert_has "$body" "入れ子"
+assert_has "$body" "すべての見出し"
+assert_has "$body" "前置き"
+assert_has "$body" "後書き"
+# the five scenes
+assert_has "$body" "| Issue・PR 概要 |"
+assert_has "$body" "| コメント・コードレビュー |"
+assert_has "$body" "| 資料（社内・提案・MTG） |"
+assert_has "$body" "| 議事録 |"
+assert_has "$body" "| AI のチャット返答 |"
+# two uses
+assert_has "$body" "**書くとき**："
+assert_has "$body" "**レビューするとき**："
+# language, plain-text destinations, other skills' brand rules, scope
+assert_has "$body" "対象の言語"
+assert_has "$body" "文字の印"
+assert_has "$body" "ブランド"
+assert_has "$body" "中身の正しさ"
+# rewriting must not change facts; deliverable first; plain-text fallback; templates win
+assert_has "$body" "確度"
+assert_has "$body" "書き直した文章を先に"
+assert_has "$body" "項目：値"
+assert_has "$body" "テンプレート"
+assert_has "$body" "読んで判断する"
+# input classification is the organization instructions' job; forcing is not used
+assert_absent "$skill" "マスキング"
+assert_absent "$skill" "force-for-plugin"
+
+# --- output style: readable (opt-in, keeps Claude Code's coding instructions) ---
+style=output-styles/readable.md
+assert_has "$style" "name: readable"
+assert_has "$style" "keep-coding-instructions: true"
+assert_has "$style" "最初に用件がわかる"
+assert_has "$style" "頭に抱えさせない"
+assert_has "$style" "作業の経過"
+assert_absent "$style" "force-for-plugin"
+
+# --- README and CHANGELOG ---
+readme=README.md
+assert_has "$readme" "Code Execution"
+assert_has "$readme" "File Creation"
+assert_has "$readme" "個人設定"
+assert_has "$readme" "/config"
+assert_has "$readme" "既定でインストール"
+assert_has "$readme" "前の版に戻せない"
+assert_has "$readme" "担当者が確認"
+assert_has "$readme" "--ablation none"
+# public repository: install from the personal marketplace, no placeholders
+assert_has "$readme" "/plugin marketplace add chun-mura/omoikane"
+assert_has "$readme" "/plugin install omoikane@omoikane"
+assert_has .claude-plugin/plugin.json '"name": "omoikane"'
+assert_has .claude-plugin/marketplace.json '"name": "omoikane"'
+assert_has LICENSE "MIT License"
+assert_absent .claude-plugin/plugin.json "TBD-org"
+assert_absent .claude-plugin/marketplace.json "TBD-org"
+version=$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')
+top=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md 2>/dev/null | cut -c4-)
+if [ "$top" != "$version" ]; then
+  echo "FAIL: CHANGELOG.md top version ($top) differs from plugin.json version ($version)"
+  fails=$((fails + 1))
+fi
+
+if [ "$fails" -gt 0 ]; then
+  echo "$fails contract check(s) failed"
+  exit 1
+fi
+echo "All contract checks passed"

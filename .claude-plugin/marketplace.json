@@ -1,0 +1,14 @@
+{
+  "name": "omoikane",
+  "description": "Marketplace for the omoikane plugin",
+  "owner": { "name": "chun-mura" },
+  "plugins": [
+    {
+      "name": "omoikane",
+      "source": ".",
+      "description": "AI が書く文章の認知負荷を下げるルールと output style",
+      "category": "productivity",
+      "tags": ["readability", "cognitive-load", "writing"]
+    }
+  ]
+}

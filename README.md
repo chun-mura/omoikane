@@ -1,0 +1,60 @@
+# omoikane
+
+名前は日本神話の知恵の神、思兼神（オモイカネ）から。読み手の考えを先回りする。
+
+AI が書く文章（Issue・PR・コメント・コードレビュー・資料・議事録・チャット返答）を、指示しなくても最初から読みやすくするプラグイン。
+
+## Claude Code は2行で入る。Claude.ai には組織のオーナーが配る
+
+```bash
+/plugin marketplace add chun-mura/omoikane
+/plugin install omoikane@omoikane
+```
+
+| 使う道具 | 手順 |
+|---|---|
+| Claude Code | 上の2行で入れる。Claude Team・Enterprise で組織が同期していれば、Claude アカウントでログインするだけで届く |
+| Claude.ai（Team・Enterprise） | 組織のオーナーが、組織設定の Plugins & skills で、このリポジトリを GitHub から同期する。配り方（既定でインストール／必須）はオーナーが決める。スキルを使うには、組織で Code Execution と File Creation が有効になっている必要がある |
+| Claude Code の返答の書き方 | 選択制。使う人は `/config` の Output style で `readable` を選ぶ |
+
+## 中身はスキル1つと、選んで使う返答スタイル1つ
+
+| 部品 | 働き |
+|---|---|
+| スキル `readable-writing` | 文章を書くとき・レビューするときに読み込まれ、ルール A〜D と場面別ルールを当てる |
+| output style `readable` | Claude Code のチャット返答に A〜D を常に効かせる（選んだ人だけ） |
+
+ルール A〜D：**A.** 最初に用件がわかる／**B.** 余計なものを削る／**C.** 構造を目で見せる／**D.** 頭に抱えさせない。詳しくは [SKILL.md](skills/readable-writing/SKILL.md)。
+
+## 困ったときは、下の項目を開く
+
+<details><summary>常に効かせたいとき</summary>
+
+スキルは、Claude が「文章を書く場面だ」と判断したときだけ読み込まれる。毎回効かせたい人は、Claude.ai の個人設定（Settings の Profile）に次の1行を書く。
+
+> 文章を書くときとレビューするときは、readable-writing スキルに従う。
+
+</details>
+
+<details><summary>扱わないもの</summary>
+
+| 内容 | 担当 |
+|---|---|
+| 中身の正しさ（出どころ・事実確認・数字の前提・資料どうしの整合） | 対象外。人が確かめる |
+| スライドのブランドデザイン・見た目のレビュー | ブランドや書式を決める別のスキル。併用するときは、見た目はそちらに従う |
+| AI らしい日本語の修正 | 別のスキルに任せる |
+
+入力してよい情報の判断は、所属組織の生成AI利用ルールに従う。
+
+</details>
+
+<details><summary>変更するとき</summary>
+
+1. 公開・配布の前に、内容・表現・権利を担当者が確認する
+2. `skills/` か `output-styles/` を変えたら、`.claude-plugin/plugin.json` の `version` を上げ、`CHANGELOG.md` に同じ版の項目を足す
+3. `bash tests/contract-test.sh` と `claude plugin validate . --strict` を通す（CI でも走る）
+4. 挙動を確かめるときは `claude plugin eval . --judge-model sonnet --no-publish`（Claude を繰り返し動かすので利用量を消費する）。既定の判定役（haiku）は、条件を満たす出力も不合格にすることがある
+5. スキルが発動するか・しないかを点数に入れて確かめるときは、`--ablation none` を付ける（既定のプラグインあり・なしの比較では、発動の判定は点数に入らない）
+6. 組織設定では、リポジトリから同期した版を前の版に戻せない。戻すときは git で戻してから同期し直す
+
+</details>
