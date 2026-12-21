@@ -96,6 +96,7 @@ assert_has "$readme" "既定でインストール"
 assert_has "$readme" "前の版に戻せない"
 assert_has "$readme" "担当者が確認"
 assert_has "$readme" "--ablation none"
+assert_has "$readme" "criteria:"
 # public repository: install from the personal marketplace, no placeholders
 assert_has "$readme" "/plugin marketplace add chun-mura/omoikane"
 assert_has "$readme" "/plugin install omoikane@omoikane"

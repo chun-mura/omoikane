@@ -54,7 +54,8 @@ AI が書く文章（Issue・PR・コメント・コードレビュー・資料�
 2. `skills/` か `output-styles/` を変えたら、`.claude-plugin/plugin.json` の `version` を上げ、`CHANGELOG.md` に同じ版の項目を足す
 3. `bash tests/contract-test.sh` と `claude plugin validate . --strict` を通す（CI でも走る）
 4. 挙動を確かめるときは `claude plugin eval . --judge-model sonnet --no-publish`（Claude を繰り返し動かすので利用量を消費する）。既定の判定役（haiku）は、条件を満たす出力も不合格にすることがある
-5. スキルが発動するか・しないかを点数に入れて確かめるときは、`--ablation none` を付ける（既定のプラグインあり・なしの比較では、発動の判定は点数に入らない）
-6. 組織設定では、リポジトリから同期した版を前の版に戻せない。戻すときは git で戻してから同期し直す
+5. LLM 判定（`type: llm`）の基準は、front matter の `criteria:` の1行に、確かめる値や対象まで書く。判定役はこの1行で判定しているとみられ、本文にだけ書いた条件は効かない。1つの判定には1つの確認事項だけを書く
+6. スキルが発動するか・しないかを点数に入れて確かめるときは、`--ablation none` を付ける（既定のプラグインあり・なしの比較では、発動の判定は点数に入らない）
+7. 組織設定では、リポジトリから同期した版を前の版に戻せない。戻すときは git で戻してから同期し直す
 
 </details>
