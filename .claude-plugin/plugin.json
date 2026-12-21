@@ -1,6 +1,6 @@
 {
   "name": "omoikane",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AI が書く文章（Issue・PR・レビュー・資料・議事録・チャット返答）の認知負荷を下げるルールと output style",
   "author": {
     "name": "chun-mura"
