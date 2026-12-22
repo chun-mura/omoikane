@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" role="img" aria-labelledby="t" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif">
+  <title id="t">適用前は、見てほしい点が長い文章の最後に埋もれている。適用後は、見てほしい点が先頭にあり、変更は表になっている。</title>
+  <rect width="800" height="372" rx="12" fill="#E8EDF3"/>
+
+  <!-- before -->
+  <text x="24" y="38" font-size="21" font-weight="700" fill="#4A5B70">適用前：用件が埋もれる</text>
+  <rect x="16" y="54" width="364" height="302" rx="8" fill="#FFFFFF"/>
+  <g font-size="22" fill="#5A6B80">
+    <text x="38" y="96">ログイン周りの問題を調べたと</text>
+    <text x="38" y="134">ころ、有効期限の扱いがおかし</text>
+    <text x="38" y="172">いとわかりました。エラー文言</text>
+    <text x="38" y="210">も直し、テストも足しました。</text>
+    <g fill="#D7263D" font-weight="700" text-decoration="underline">
+      <text x="38" y="248">期限の値は設定ファイルから読</text>
+      <text x="38" y="286">むようにしたので、その点を見</text>
+      <text x="38" y="324">てもらえると助かります。</text>
+    </g>
+  </g>
+
+  <path d="M391 205h16m-7-8 8 8-8 8" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- after -->
+  <text x="428" y="38" font-size="21" font-weight="700" fill="#1F3A5F">適用後：用件が先頭に出る</text>
+  <rect x="420" y="54" width="364" height="302" rx="8" fill="#FFFFFF"/>
+  <rect x="438" y="72" width="5" height="62" fill="#D7263D"/>
+  <text x="454" y="92" font-size="19" font-weight="700" fill="#D7263D">見てほしい点</text>
+  <text x="454" y="124" font-size="18" fill="#1F3A5F">期限の値を設定ファイルから読む部分</text>
+  <g font-size="18" fill="#1F3A5F">
+    <path d="M438 156h328M438 200h328M438 244h328M438 288h328" stroke="#C9D3DF"/>
+    <g font-weight="700">
+      <text x="444" y="185">有効期限</text>
+      <text x="444" y="229">エラー文言</text>
+      <text x="444" y="273">テスト</text>
+    </g>
+    <text x="560" y="185">扱いを直した</text>
+    <text x="560" y="229">わかりやすくした</text>
+    <text x="560" y="273">足した</text>
+    <text x="444" y="325" fill="#5A6B80">▸ 経緯（折りたたみ）</text>
+  </g>
+</svg>
