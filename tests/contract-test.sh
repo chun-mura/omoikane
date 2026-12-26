@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.." || exit 1
 fails=0
 assert_has() {
   if ! grep -qF -- "$2" "$1" 2>/dev/null; then
-    echo "FAIL: ${1/#${body:-\/nonexistent}/skills/readable-writing/SKILL.md (body)} lacks: $2"
+    echo "FAIL: ${1/#${body:-\/nonexistent}/$skill (body)} lacks: $2"
     fails=$((fails + 1))
   fi
 }
@@ -78,6 +78,29 @@ assert_has "$rendered" "ブランド"
 # input classification is the organization instructions' job; forcing is not used
 assert_absent "$skill" "マスキング"
 assert_absent "$skill" "force-for-plugin"
+
+# --- skill: fact-first ---
+skill=skills/fact-first/SKILL.md
+awk 'n >= 2; /^---$/ { n++ }' "$skill" > "$body"
+assert_has "$skill" "name: fact-first"
+assert_absent "$skill" "disable-model-invocation"
+# fact table before the text, with source, quote and status
+assert_has "$body" "本文より先に"
+assert_has "$body" "表を保存してから"
+assert_has "$body" "原文の引用"
+assert_has "$body" "確認済み・見込み・未確認"
+assert_has "$body" "検索結果の要約"
+assert_has "$body" "古い版"
+assert_has "$body" "今の公式ページを開いて確かめる"
+assert_has "$body" "Web を使えないとき"
+assert_has "$body" "一次情報を優先する"
+assert_has "$body" "元にした番号と前提を書く"
+assert_has "$body" "本文にも前提を書く"
+assert_has "$body" "外部の検索に"
+# unverified facts stay visible, and a person makes the final check
+assert_has "$body" "【要確認：何を、誰に】"
+assert_has "$body" "番号と【要確認】は「余計なもの」として削らない"
+assert_has "$body" "人が確かめる"
 
 # --- output style: readable (opt-in, keeps Claude Code's coding instructions) ---
 style=output-styles/readable.md
