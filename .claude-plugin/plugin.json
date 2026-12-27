@@ -1,7 +1,7 @@
 {
   "name": "omoikane",
-  "version": "0.2.2",
-  "description": "AI が書く文章（Issue・PR・レビュー・資料・議事録・チャット返答）の認知負荷を下げるルールと output style",
+  "version": "0.3.0",
+  "description": "AI が書く文章（Issue・PR・レビュー・資料・議事録・チャット返答）の認知負荷を下げるルールと output style。事実を載せる文書を、出典を確かめた事実だけで書かせるスキルも含む",
   "author": {
     "name": "chun-mura"
   },
