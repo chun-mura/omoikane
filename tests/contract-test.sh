@@ -96,6 +96,8 @@ assert_has "$body" "Web を使えないとき"
 assert_has "$body" "一次情報を優先する"
 assert_has "$body" "元にした番号と前提を書く"
 assert_has "$body" "本文にも前提を書く"
+assert_has "$body" "題名・見出し・冒頭・表の中でも"
+assert_has "$body" "1つずつに付ける"
 assert_has "$body" "外部の検索に"
 # checking an existing document: verdicts only, the document stays as it is
 assert_has "$body" "一致・食い違い・未確認"
