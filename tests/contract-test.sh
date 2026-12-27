@@ -99,6 +99,11 @@ assert_has "$body" "本文にも前提を書く"
 assert_has "$body" "題名・見出し・冒頭・表の中でも"
 assert_has "$body" "1つずつに付ける"
 assert_has "$body" "外部の検索に"
+# checking an existing document: verdicts only, the document stays as it is
+assert_has "$body" "一致・食い違い・未確認"
+assert_has "$body" "元の資料を書き換えない"
+assert_has "$body" "確かめる資料そのものを、根拠にしない"
+assert_has "$body" "確定のように書いていれば「食い違い」"
 # unverified facts stay visible, and a person makes the final check
 assert_has "$body" "【要確認：何を、誰に】"
 assert_has "$body" "番号と【要確認】は「余計なもの」として削らない"
