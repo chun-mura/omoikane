@@ -68,6 +68,7 @@ assert_has "$body" "口頭で補う内容は洗い出し"
 assert_has "$body" "専用の1ページ"
 assert_has "$body" "表の行も数える"
 assert_has "$body" "冒頭の段落に書かず"
+assert_has "$body" "1つの表にまとめる"
 assert_has "$body" "移した先を示すだけ"
 assert_has "$body" "references/rendered-pages.md"
 rendered=skills/readable-writing/references/rendered-pages.md
